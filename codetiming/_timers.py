@@ -13,7 +13,7 @@ else:
     UserDict = collections.UserDict
 
 
-class Timers(UserDict):
+class Timers():
     """Custom dictionary that stores information about timers"""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
