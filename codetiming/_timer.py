@@ -64,7 +64,7 @@ class Timer(ContextDecorator):
 
         return self.last
 
-    def __enter__(self) -> "Timer":
+    def __enter__(self) -> 'Timer':
         """Start a new timer as a context manager"""
         self.start()
         return self
