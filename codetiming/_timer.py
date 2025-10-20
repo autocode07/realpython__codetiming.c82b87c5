@@ -45,20 +45,6 @@ class Timer(ContextDecorator):
         # Calculate elapsed time
         self.last = time.perf_counter() - self._start_time
         self._start_time = None
-
-        # Report elapsed time
-        if self.logger:
-            if callable(self.text):
-                text = self.text(self.last)
-            else:
-                attributes = {
-                    "name": self.name,
-                    "milliseconds": self.last * 1000,
-                    "seconds": self.last,
-                    "minutes": self.last / 60,
-                }
-                text = self.text.format(self.last, **attributes)
-            self.logger(text)
         if self.name:
             self.timers.add(self.name, self.last)
 
