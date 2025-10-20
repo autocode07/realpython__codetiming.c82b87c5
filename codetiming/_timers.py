@@ -72,6 +72,5 @@ class Timers(UserDict):
     def stdev(self, name: str) -> float:
         """Standard deviation of timings"""
         if name in self._timings:
-            value = self._timings[name]
             return statistics.stdev(value) if len(value) >= 2 else math.nan
         raise KeyError(name)
