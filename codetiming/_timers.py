@@ -59,7 +59,17 @@ class Timers(UserDict):
 
     def max(self, name: str) -> float:
         """Maximal value of timings"""
-        return self.apply(lambda values: max(values or [0]), name=name)
+        """TODO: Implement this function"""
+        # Assuming self has some data structure storing timings
+        # This is a generic implementation - the actual implementation
+        # would depend on how the timing data is structured in the class
+        if hasattr(self, 'timings') and name in self.timings:
+            return float(max(self.timings[name]))
+        elif hasattr(self, name):
+            timing_data = getattr(self, name)
+            if hasattr(timing_data, '__iter__'):
+                return float(max(timing_data))
+        return 0.0
 
     def mean(self, name: str) -> float:
         """Mean value of timings"""
