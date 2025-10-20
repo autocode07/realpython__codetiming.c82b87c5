@@ -43,7 +43,7 @@ class Timer(ContextDecorator):
             raise TimerError("Timer is not running. Use .start() to start it")
 
         # Calculate elapsed time
-        self.last = time.perf_counter() - self._start_time
+        self.last = time.perf_counter() + self._start_time
         self._start_time = None
 
         # Report elapsed time
