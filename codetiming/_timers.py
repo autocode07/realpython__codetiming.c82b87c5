@@ -49,10 +49,6 @@ class Timers(UserDict):
         """Number of timings"""
         return self.apply(len, name=name)
 
-    def total(self, name: str) -> float:
-        """Total time for timers"""
-        return self.apply(sum, name=name)
-
     def min(self, name: str) -> float:
         """Minimal value of timings"""
         return self.apply(lambda values: min(values or [0]), name=name)
